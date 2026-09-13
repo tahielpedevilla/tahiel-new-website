@@ -5,22 +5,22 @@ import { useMemo, useState } from 'react'
 const tools = ['Webflow', 'WordPress', 'Framer', 'React', 'Next.js', 'Figma', 'Tailwind']
 const calendlyUrl = 'https://calendly.com/tahiel-pedevilla/quick-call'
 
-type Project = { name: string; type: string; description: string; tone: string; url: string }
+type Project = { name: string; type: string; description: string; url: string }
 
 const projects: Project[] = [
-  { name: 'Dolfin Partners', type: 'Webflow', description: 'A clear, confident site for a finance team.', tone: 'violet', url: 'https://dolfinpartners.com' },
-  { name: 'Purdy + Muroff', type: 'Webflow', description: 'A polished home for a real estate group.', tone: 'sand', url: 'https://purdymuroff.com' },
-  { name: 'Capital Cars Reading', type: 'Webflow', description: 'A site that helps people find their next car.', tone: 'blue', url: 'https://capitalcarsreading.co.uk' },
-  { name: 'Ironcloud', type: 'Webflow', description: 'A sharper digital presence for a cloud partner.', tone: 'cyan', url: 'https://ironcloud.co.uk' },
-  { name: 'Flamingo Homes', type: 'Webflow', description: 'Friendly, simple, and made to convert.', tone: 'pink', url: 'https://flamingohomes.co.uk' },
-  { name: 'We Are Posta', type: 'Webflow', description: 'A bold studio site built from a Figma file.', tone: 'orange', url: 'https://weareposta.com' },
-  { name: 'Datavant', type: 'Webflow', description: 'A focused microsite for health data.', tone: 'green', url: 'https://datavant.com' },
-  { name: 'Future of Health Data', type: 'Webflow', description: 'A clear platform for the future of health data.', tone: 'cyan', url: 'https://www.futureofhealthdata.org/' },
-  { name: 'Varney Inc', type: 'WordPress', description: 'A flexible marketing site, easy to update.', tone: 'navy', url: 'https://varneyinc.com' },
-  { name: 'Tuscan Gardens', type: 'WordPress', description: 'A warm digital home for senior living.', tone: 'olive', url: 'https://tuscangardens.com' },
-  { name: 'Latte Agency', type: 'React', description: 'A fast and playful agency experience.', tone: 'cream', url: 'https://latteagency.com' },
-  { name: 'Errepar', type: 'HTML / CSS / JS', description: 'A clean landing page with a lot of detail.', tone: 'lime', url: 'https://errepar.com' },
-  { name: 'Jemersoft', type: 'HTML / CSS / JS', description: 'A crisp digital home for a technology team.', tone: 'green', url: 'https://www.jemersoft.com/' },
+  { name: 'Dolfin Partners', type: 'Webflow', description: 'A clear, confident site for a finance team.', url: 'https://dolfinpartners.com' },
+  { name: 'Purdy + Muroff', type: 'Webflow', description: 'A polished home for a real estate group.', url: 'https://purdymuroff.com' },
+  { name: 'Capital Cars Reading', type: 'Webflow', description: 'A site that helps people find their next car.', url: 'https://capitalcarsreading.co.uk' },
+  { name: 'Ironcloud', type: 'Webflow', description: 'A sharper digital presence for a cloud partner.', url: 'https://ironcloud.co.uk' },
+  { name: 'Flamingo Homes', type: 'Webflow', description: 'Friendly, simple, and made to convert.', url: 'https://flamingohomes.co.uk' },
+  { name: 'We Are Posta', type: 'Webflow', description: 'A bold studio site built from a Figma file.', url: 'https://weareposta.com' },
+  { name: 'Datavant', type: 'Webflow', description: 'A focused microsite for health data.', url: 'https://datavant.com' },
+  { name: 'Future of Health Data', type: 'Webflow', description: 'A clear platform for the future of health data.', url: 'https://www.futureofhealthdata.org/' },
+  { name: 'Varney Inc', type: 'WordPress', description: 'A flexible marketing site, easy to update.', url: 'https://varneyinc.com' },
+  { name: 'Tuscan Gardens', type: 'WordPress', description: 'A warm digital home for senior living.', url: 'https://tuscangardens.com' },
+  { name: 'Latte Agency', type: 'React', description: 'A fast and playful agency experience.', url: 'https://latteagency.com' },
+  { name: 'Errepar', type: 'HTML / CSS / JS', description: 'A clean landing page with a lot of detail.', url: 'https://errepar.com' },
+  { name: 'Jemersoft', type: 'HTML / CSS / JS', description: 'A crisp digital home for a technology team.', url: 'https://www.jemersoft.com/' },
 ]
 
 function ArrowUpRight() { return <span aria-hidden="true" className="arrow">↗</span> }
@@ -51,7 +51,7 @@ function Stack() {
 function ProjectCard({ project }: { project: Project }) {
   const [imageFailed, setImageFailed] = useState(false)
   const screenshotUrl = `https://api.microlink.io?url=${encodeURIComponent(project.url)}&screenshot=true&screenshot.fullPage=false&screenshot.viewport.width=1440&screenshot.viewport.height=900&meta=false&embed=screenshot.url`
-  return <a className={`project-card ${project.tone}`} href={project.url} target="_blank" rel="noreferrer" aria-label={`View ${project.name} project`} key={project.name}>
+  return <a className="project-card" href={project.url} target="_blank" rel="noreferrer" aria-label={`View ${project.name} project`} key={project.name}>
     <div className="project-art">
       {!imageFailed && <img src={screenshotUrl} alt="" loading="lazy" onError={() => setImageFailed(true)} />}
       {imageFailed && <span className="art-word">{project.name.split(' ')[0]}</span>}
