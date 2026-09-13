@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 
 const tools = ['Webflow', 'WordPress', 'Framer', 'React', 'Next.js', 'Figma', 'Tailwind']
 const bookingUrl = 'https://cal.com/tahiel-pedevilla/quick-call'
@@ -24,6 +24,38 @@ const projects: Project[] = [
 ]
 
 function ArrowUpRight() { return <span aria-hidden="true" className="arrow">↗</span> }
+
+function CalBookingSetup() {
+  useEffect(() => {
+    const calWindow = window as typeof window & { Cal?: (...args: unknown[]) => void }
+    if (calWindow.Cal) return
+    const cal = (...args: unknown[]) => {
+      cal.q = cal.q || []
+      cal.q.push(args)
+    }
+    cal.q = [] as unknown[]
+    calWindow.Cal = cal
+    const script = document.createElement('script')
+    script.src = 'https://app.cal.com/embed/embed.js'
+    script.async = true
+    document.head.appendChild(script)
+    cal('init', 'intro', { origin: 'https://app.cal.com' })
+  }, [])
+
+  useEffect(() => {
+    const calWindow = window as typeof window & { Cal?: { ns?: Record<string, (...args: unknown[]) => void> } }
+    const namespace = calWindow.Cal?.ns?.intro
+    namespace?.('ui', {
+      theme: 'dark',
+      cssVarsPerTheme: { light: { 'cal-brand': '#D4F36A' }, dark: { 'cal-brand': '#D4F36A' } },
+      hideEventTypeDetails: true,
+      layout: 'month_view',
+      useSlotsViewOnSmallScreen: true,
+    })
+  }, [])
+
+  return null
+}
 function SectionLabel({ children }: { children: React.ReactNode }) { return <p className="section-label"><span />{children}</p> }
 
 function Header() {
@@ -31,7 +63,7 @@ function Header() {
 }
 
 function Hero() {
-  return <section className="hero section-wrap" id="top"><div className="hero-copy"><div className="status"><span className="status-dot" />Available for new projects</div><h1>Need an extra dev for your <em>web projects?</em> I&apos;ve got you.</h1><p className="hero-lede">I help agencies and marketing teams build, fix, and launch websites. Your stack, your process, your client — I fit right in.</p><div className="hero-actions"><a className="button button-primary" href="#booking">Book a quick call <ArrowUpRight /></a><a className="text-link" href="#work">See my work <span>↓</span></a></div></div><div className="hero-side"><div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="hero-card"><span className="card-kicker">CURRENTLY</span><strong>Building good things<br />with good people.</strong><span className="card-line" /><small>Remote from Argentina<br />for teams everywhere</small></div></div><div className="tool-strip"><span className="tool-intro">I work with</span>{tools.map((tool, i) => <span className="tool" key={tool}><b>{['◈', 'W', '✦', '⚛', 'N', '✧', '◆'][i]}</b>{tool}</span>)}</div></section>
+  return <section className="hero section-wrap" id="top"><div className="hero-copy"><div className="status"><span className="status-dot" />Available for new projects</div><h1>Need an extra dev for your <em>web projects?</em> I&apos;ve got you.</h1><p className="hero-lede">I help agencies and marketing teams build, fix, and launch websites. Your stack, your process, your client — I fit right in.</p><div className="hero-actions"><a className="button button-primary" href={bookingUrl} data-cal-link="tahielpedevilla/intro" data-cal-namespace="intro" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":true,"theme":"dark"}'>Book a quick call <ArrowUpRight /></a><a className="text-link" href="#work">See my work <span>↓</span></a></div></div><div className="hero-side"><div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="hero-card"><span className="card-kicker">CURRENTLY</span><strong>Building good things<br />with good people.</strong><span className="card-line" /><small>Remote from Argentina<br />for teams everywhere</small></div></div><div className="tool-strip"><span className="tool-intro">I work with</span>{tools.map((tool, i) => <span className="tool" key={tool}><b>{['◈', 'W', '✦', '⚛', 'N', '✧', '◆'][i]}</b>{tool}</span>)}</div></section>
 }
 
 function ProblemSolution() {
@@ -74,8 +106,8 @@ function Process() {
   return <section className="section-wrap process-section" id="process"><div className="process-head"><SectionLabel>How we work</SectionLabel><h2>Simple from<br /><span>start to launch.</span></h2></div><div className="steps">{steps.map(([number, title, body]) => <div className="step" key={number}><span className="step-number">{number}</span><h3>{title}</h3><p>{body}</p></div>)}</div></section>
 }
 
-function Contact() { return <section className="contact-section" id="contact"><div className="contact-inner"><SectionLabel>Have a project?</SectionLabel><h2>Let&apos;s build something<br /><em>good together.</em></h2><a className="button button-primary" href="#booking">Start a conversation <ArrowUpRight /></a><div className="contact-details"><a href="mailto:tahielpeed@gmail.com">tahielpeed@gmail.com</a><a href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight /></a><span>+54 9 11 2464-7227</span></div><p className="location">Based in Argentina, working with teams in the US and Europe.</p></div><div className="booking-panel" id="booking"><div className="booking-heading"><SectionLabel>Pick a time</SectionLabel><h3>Let&apos;s find a time<br /><span>that works for you.</span></h3><p>Choose a slot for a quick intro call. No pressure, just a conversation about the project.</p></div><div className="booking-frame"><iframe src={bookingUrl} title="Schedule a quick call with Tahiel Pedevilla" loading="lazy" /><p className="booking-fallback">If the calendar does not load, <a href={bookingUrl} target="_blank" rel="noreferrer">open booking in a new tab <ArrowUpRight /></a>.</p></div></div></section> }
+function Contact() { return <section className="contact-section" id="contact"><div className="contact-inner"><SectionLabel>Have a project?</SectionLabel><h2>Let&apos;s build something<br /><em>good together.</em></h2><a className="button button-primary" href={bookingUrl} data-cal-link="tahielpedevilla/intro" data-cal-namespace="intro" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":true,"theme":"dark"}'>Start a conversation <ArrowUpRight /></a><div className="contact-details"><a href="mailto:tahielpeed@gmail.com">tahielpeed@gmail.com</a><a href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight /></a><span>+54 9 11 2464-7227</span></div><p className="location">Based in Argentina, working with teams in the US and Europe.</p></div></section> }
 
 function Footer() { return <footer className="site-footer"><span>© 2026 Tahiel Pedevilla</span><span>Made with care from Argentina</span><div><a href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a><a href="mailto:tahielpeed@gmail.com">Email</a></div></footer> }
 
-export default function Page() { return <main><Header /><Hero /><ProblemSolution /><WhyMe /><Stack /><Projects /><Process /><Contact /><Footer /></main> }
+export default function Page() { return <main><CalBookingSetup /><Header /><Hero /><ProblemSolution /><WhyMe /><Stack /><Projects /><Process /><Contact /><Footer /></main> }
