@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react'
 
 const tools = ['Webflow', 'WordPress', 'Framer', 'React', 'Next.js', 'Figma', 'Tailwind']
-const calendlyUrl = 'https://calendly.com/tahiel-pedevilla/quick-call'
+const bookingUrl = 'https://cal.com/tahiel-pedevilla/quick-call'
 
 type Project = { name: string; type: string; description: string; url: string }
 
@@ -74,7 +74,7 @@ function Process() {
   return <section className="section-wrap process-section" id="process"><div className="process-head"><SectionLabel>How we work</SectionLabel><h2>Simple from<br /><span>start to launch.</span></h2></div><div className="steps">{steps.map(([number, title, body]) => <div className="step" key={number}><span className="step-number">{number}</span><h3>{title}</h3><p>{body}</p></div>)}</div></section>
 }
 
-function Contact() { return <section className="contact-section" id="contact"><div className="contact-inner"><SectionLabel>Have a project?</SectionLabel><h2>Let&apos;s build something<br /><em>good together.</em></h2><a className="button button-primary" href="#booking">Start a conversation <ArrowUpRight /></a><div className="contact-details"><a href="mailto:tahielpeed@gmail.com">tahielpeed@gmail.com</a><a href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight /></a><span>+54 9 11 2464-7227</span></div><p className="location">Based in Argentina, working with teams in the US and Europe.</p></div><div className="booking-panel" id="booking"><div className="booking-heading"><SectionLabel>Pick a time</SectionLabel><h3>Let&apos;s find a time<br /><span>that works for you.</span></h3><p>Choose a slot for a quick intro call. No pressure, just a conversation about the project.</p></div><div className="booking-frame"><iframe src={calendlyUrl} title="Schedule a quick call with Tahiel Pedevilla" loading="lazy" /></div></div></section> }
+function Contact() { return <section className="contact-section" id="contact"><div className="contact-inner"><SectionLabel>Have a project?</SectionLabel><h2>Let&apos;s build something<br /><em>good together.</em></h2><a className="button button-primary" href="#booking">Start a conversation <ArrowUpRight /></a><div className="contact-details"><a href="mailto:tahielpeed@gmail.com">tahielpeed@gmail.com</a><a href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight /></a><span>+54 9 11 2464-7227</span></div><p className="location">Based in Argentina, working with teams in the US and Europe.</p></div><div className="booking-panel" id="booking"><div className="booking-heading"><SectionLabel>Pick a time</SectionLabel><h3>Let&apos;s find a time<br /><span>that works for you.</span></h3><p>Choose a slot for a quick intro call. No pressure, just a conversation about the project.</p></div><div className="booking-frame"><iframe src={bookingUrl} title="Schedule a quick call with Tahiel Pedevilla" loading="lazy" /><p className="booking-fallback">If the calendar does not load, <a href={bookingUrl} target="_blank" rel="noreferrer">open booking in a new tab <ArrowUpRight /></a>.</p></div></div></section> }
 
 function Footer() { return <footer className="site-footer"><span>© 2026 Tahiel Pedevilla</span><span>Made with care from Argentina</span><div><a href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a><a href="mailto:tahielpeed@gmail.com">Email</a></div></footer> }
 
