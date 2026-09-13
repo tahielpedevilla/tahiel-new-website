@@ -54,10 +54,10 @@ function Stack() {
 
 function ProjectCard({ project }: { project: Project }) {
   const [imageFailed, setImageFailed] = useState(false)
-  const screenshotUrl = `https://api.microlink.io?url=${encodeURIComponent(project.url)}&screenshot=true&meta=false&embed=screenshot.url`
+  const screenshotUrl = `https://api.microlink.io?url=${encodeURIComponent(project.url)}&screenshot=true&screenshot.fullPage=false&screenshot.viewport.width=1440&screenshot.viewport.height=900&meta=false&embed=screenshot.url`
   return <a className={`project-card ${project.tone}`} href={project.url} target="_blank" rel="noreferrer" key={project.name}>
     <div className="project-art">
-      {!imageFailed && <img src={screenshotUrl} alt={`${project.name} website screenshot`} loading="lazy" onError={() => setImageFailed(true)} />}
+      {!imageFailed && <img src={screenshotUrl} alt={`Screenshot of the ${project.name} homepage`} loading="lazy" onError={() => setImageFailed(true)} />}
       {imageFailed && <span className="art-word">{project.name.split(' ')[0]}</span>}
       <span className="project-overlay" />
       <span className="visit">Visit site <ArrowUpRight /></span>
