@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react'
 
 const tools = ['Webflow', 'WordPress', 'Framer', 'React', 'Next.js', 'Figma', 'Tailwind']
-const bookingUrl = 'https://cal.com/tahiel-pedevilla/quick-call'
+const bookingUrl = 'https://cal.com/tahielpedevilla/intro'
 
 type Project = { name: string; type: string; description: string; url: string }
 
@@ -27,31 +27,55 @@ function ArrowUpRight() { return <span aria-hidden="true" className="arrow">↗<
 
 function CalBookingSetup() {
   useEffect(() => {
-    const calWindow = window as typeof window & { Cal?: (...args: unknown[]) => void }
-    if (calWindow.Cal) return
-    const cal = (...args: unknown[]) => {
-      cal.q = cal.q || []
-      cal.q.push(args)
+    const calWindow = window as typeof window & {
+      Cal?: ((...args: unknown[]) => void) & { q?: unknown[]; ns?: Record<string, (...args: unknown[]) => void>; loaded?: boolean }
     }
-    cal.q = [] as unknown[]
-    calWindow.Cal = cal
-    const script = document.createElement('script')
-    script.src = 'https://app.cal.com/embed/embed.js'
-    script.async = true
-    document.head.appendChild(script)
-    cal('init', 'intro', { origin: 'https://app.cal.com' })
-  }, [])
+    const documentRef = document
+    const existingCal = calWindow.Cal
 
-  useEffect(() => {
-    const calWindow = window as typeof window & { Cal?: { ns?: Record<string, (...args: unknown[]) => void> } }
-    const namespace = calWindow.Cal?.ns?.intro
-    namespace?.('ui', {
+    if (existingCal?.loaded) return
+
+    const cal = existingCal || Object.assign((...args: unknown[]) => {
+      const [first, second, ...rest] = args
+      if (first === 'init' && typeof second === 'string') {
+        cal.ns = cal.ns || {}
+        const api = Object.assign((...namespaceArgs: unknown[]) => {
+          api.q?.push(namespaceArgs)
+        }, { q: [] as unknown[] })
+        cal.ns[second] = api
+        cal.q?.push(['initNamespace', second])
+        api.q?.push(['init', second, ...rest])
+        return
+      }
+      cal.q?.push(args)
+    }, { q: [] as unknown[] })
+    calWindow.Cal = cal
+
+    if (!cal.loaded) {
+      const script = documentRef.createElement('script')
+      script.src = 'https://app.cal.com/embed/embed.js'
+      script.async = true
+      documentRef.head.appendChild(script)
+      cal.loaded = true
+    }
+
+    cal('init', 'intro', { origin: 'https://app.cal.com' })
+    cal.ns = cal.ns || {}
+    cal.ns.intro = cal.ns.intro || Object.assign((...args: unknown[]) => {
+      cal.ns?.intro?.q?.push(args)
+    }, { q: [] as unknown[] })
+    cal.ns.intro('ui', {
       theme: 'dark',
       cssVarsPerTheme: { light: { 'cal-brand': '#D4F36A' }, dark: { 'cal-brand': '#D4F36A' } },
       hideEventTypeDetails: true,
       layout: 'month_view',
       useSlotsViewOnSmallScreen: true,
     })
+
+    return () => {
+      const script = documentRef.querySelector('script[src="https://app.cal.com/embed/embed.js"]')
+      if (script && !documentRef.querySelector('[data-cal-cleanup]')) script.setAttribute('data-cal-cleanup', 'true')
+    }
   }, [])
 
   return null
