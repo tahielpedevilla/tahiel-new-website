@@ -3,8 +3,11 @@
 import { useMemo, useState } from 'react'
 
 const tools = ['Webflow', 'WordPress', 'Framer', 'React', 'Next.js', 'Figma', 'Tailwind']
+const calendlyUrl = 'https://calendly.com/tahiel-pedevilla/quick-call'
 
-const projects = [
+type Project = { name: string; type: string; description: string; tone: string; url: string }
+
+const projects: Project[] = [
   { name: 'Dolfin Partners', type: 'Webflow', description: 'A clear, confident site for a finance team.', tone: 'violet', url: 'https://dolfinpartners.com' },
   { name: 'Purdy + Muroff', type: 'Webflow', description: 'A polished home for a real estate group.', tone: 'sand', url: 'https://purdymuroff.com' },
   { name: 'Capital Cars Reading', type: 'Webflow', description: 'A site that helps people find their next car.', tone: 'blue', url: 'https://capitalcarsreading.co.uk' },
@@ -12,11 +15,16 @@ const projects = [
   { name: 'Flamingo Homes', type: 'Webflow', description: 'Friendly, simple, and made to convert.', tone: 'pink', url: 'https://flamingohomes.co.uk' },
   { name: 'We Are Posta', type: 'Webflow', description: 'A bold studio site built from a Figma file.', tone: 'orange', url: 'https://weareposta.com' },
   { name: 'Datavant', type: 'Webflow', description: 'A focused microsite for health data.', tone: 'green', url: 'https://datavant.com' },
+  { name: 'Future of Health Data', type: 'Webflow', description: 'A clear platform for the future of health data.', tone: 'cyan', url: 'https://www.futureofhealthdata.org/' },
+  { name: 'Datavant Guide to RADV Audit Preparedness', type: 'Webflow', description: 'A practical guide made easier to navigate.', tone: 'blue', url: 'https://guide-to-radv-audit-preparedness.webflow.io/' },
+  { name: 'Websamples Microsite (Iodine Software)', type: 'Webflow', description: 'A focused microsite for a healthcare software team.', tone: 'violet', url: 'https://websamples-microsite.webflow.io/iodine-software' },
   { name: 'Varney Inc', type: 'WordPress', description: 'A flexible marketing site, easy to update.', tone: 'navy', url: 'https://varneyinc.com' },
   { name: 'Tuscan Gardens', type: 'WordPress', description: 'A warm digital home for senior living.', tone: 'olive', url: 'https://tuscangardens.com' },
   { name: 'Latte Agency', type: 'React', description: 'A fast and playful agency experience.', tone: 'cream', url: 'https://latteagency.com' },
   { name: 'Yolanda Viajando', type: 'React', description: 'A personal travel site with lots of character.', tone: 'coral', url: 'https://yolandaviajando.com' },
+  { name: 'Marqui ARW Boda', type: 'React', description: 'A warm, memorable site for a wedding celebration.', tone: 'pink', url: 'https://marqui-arw-boda.vercel.app/' },
   { name: 'Errepar', type: 'HTML / CSS / JS', description: 'A clean landing page with a lot of detail.', tone: 'lime', url: 'https://errepar.com' },
+  { name: 'Jemersoft', type: 'HTML / CSS / JS', description: 'A crisp digital home for a technology team.', tone: 'green', url: 'https://www.jemersoft.com/' },
 ]
 
 function ArrowUpRight() { return <span aria-hidden="true" className="arrow">↗</span> }
@@ -27,7 +35,7 @@ function Header() {
 }
 
 function Hero() {
-  return <section className="hero section-wrap" id="top"><div className="hero-copy"><div className="status"><span className="status-dot" />Available for new projects</div><h1>Need an extra dev for your <em>web projects?</em> I&apos;ve got you.</h1><p className="hero-lede">I help agencies and marketing teams build, fix, and launch websites. Your stack, your process, your client — I fit right in.</p><div className="hero-actions"><a className="button button-primary" href="mailto:tahielpeed@gmail.com?subject=Project%20inquiry">Book a quick call <ArrowUpRight /></a><a className="text-link" href="#work">See my work <span>↓</span></a></div></div><div className="hero-side"><div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="hero-card"><span className="card-kicker">CURRENTLY</span><strong>Building good things<br />with good people.</strong><span className="card-line" /><small>Remote from Argentina<br />for teams everywhere</small></div></div><div className="tool-strip"><span className="tool-intro">I work with</span>{tools.map((tool, i) => <span className="tool" key={tool}><b>{['◈', 'W', '✦', '⚛', 'N', '✧', '◆'][i]}</b>{tool}</span>)}</div></section>
+  return <section className="hero section-wrap" id="top"><div className="hero-copy"><div className="status"><span className="status-dot" />Available for new projects</div><h1>Need an extra dev for your <em>web projects?</em> I&apos;ve got you.</h1><p className="hero-lede">I help agencies and marketing teams build, fix, and launch websites. Your stack, your process, your client — I fit right in.</p><div className="hero-actions"><a className="button button-primary" href={calendlyUrl} target="_blank" rel="noreferrer">Book a quick call <ArrowUpRight /></a><a className="text-link" href="#work">See my work <span>↓</span></a></div></div><div className="hero-side"><div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="hero-card"><span className="card-kicker">CURRENTLY</span><strong>Building good things<br />with good people.</strong><span className="card-line" /><small>Remote from Argentina<br />for teams everywhere</small></div></div><div className="tool-strip"><span className="tool-intro">I work with</span>{tools.map((tool, i) => <span className="tool" key={tool}><b>{['◈', 'W', '✦', '⚛', 'N', '✧', '◆'][i]}</b>{tool}</span>)}</div></section>
 }
 
 function ProblemSolution() {
@@ -44,11 +52,25 @@ function Stack() {
   return <section className="section-wrap stack-section"><SectionLabel>What I can do</SectionLabel><div className="stack-layout"><h2>Whatever your<br /><span>project needs.</span></h2><div className="stack-groups"><div><span className="stack-label">No-code / low-code</span><p>Webflow <i>·</i> WordPress <i>·</i> Framer</p></div><div><span className="stack-label">Code</span><p>React <i>·</i> Next.js <i>·</i> HTML <i>·</i> CSS <i>·</i> JavaScript <i>·</i> Tailwind</p></div><div className="stack-note">Not sure which one you need? Doesn&apos;t matter — tell me about the project and we&apos;ll figure out the best fit.</div></div></div></section>
 }
 
+function ProjectCard({ project }: { project: Project }) {
+  const [imageFailed, setImageFailed] = useState(false)
+  const screenshotUrl = `https://api.microlink.io?url=${encodeURIComponent(project.url)}&screenshot=true&meta=false&embed=screenshot.url`
+  return <a className={`project-card ${project.tone}`} href={project.url} target="_blank" rel="noreferrer" key={project.name}>
+    <div className="project-art">
+      {!imageFailed && <img src={screenshotUrl} alt={`${project.name} website screenshot`} loading="lazy" onError={() => setImageFailed(true)} />}
+      {imageFailed && <span className="art-word">{project.name.split(' ')[0]}</span>}
+      <span className="project-overlay" />
+      <span className="visit">Visit site <ArrowUpRight /></span>
+    </div>
+    <div className="project-info"><div><h3>{project.name}</h3><p>{project.description}</p></div><span className="project-type">{project.type}</span></div>
+  </a>
+}
+
 function Projects() {
   const filters = ['All', 'Webflow', 'WordPress', 'React', 'HTML / CSS / JS'];
   const [active, setActive] = useState('All')
   const visible = useMemo(() => active === 'All' ? projects : projects.filter(p => p.type === active), [active])
-  return <section className="section-wrap work-section" id="work"><div className="work-top"><div><SectionLabel>Selected work</SectionLabel><h2>A few things I&apos;ve<br /><span>helped build.</span></h2></div><p>Real projects for real teams.<br />Hover to take a look.</p></div><div className="filters" role="tablist" aria-label="Filter projects">{filters.map(filter => <button className={active === filter ? 'active' : ''} key={filter} onClick={() => setActive(filter)} role="tab" aria-selected={active === filter}>{filter}</button>)}</div><div className="project-grid">{visible.map(project => <a className={`project-card ${project.tone}`} href={project.url} target="_blank" rel="noreferrer" key={project.name}><div className="project-art"><span className="art-word">{project.name.split(' ')[0]}</span><span className="visit">Visit site <ArrowUpRight /></span></div><div className="project-info"><div><h3>{project.name}</h3><p>{project.description}</p></div><span className="project-type">{project.type}</span></div></a>)}</div></section>
+  return <section className="section-wrap work-section" id="work"><div className="work-top"><div><SectionLabel>Selected work</SectionLabel><h2>A few things I&apos;ve<br /><span>helped build.</span></h2></div><p>Real projects for real teams.<br />Hover to take a look.</p></div><div className="filters" role="tablist" aria-label="Filter projects">{filters.map(filter => <button className={active === filter ? 'active' : ''} key={filter} onClick={() => setActive(filter)} role="tab" aria-selected={active === filter}>{filter}</button>)}</div><div className="project-grid">{visible.map(project => <ProjectCard project={project} key={project.name} />)}</div></section>
 }
 
 function Process() {
@@ -56,7 +78,7 @@ function Process() {
   return <section className="section-wrap process-section" id="process"><div className="process-head"><SectionLabel>How we work</SectionLabel><h2>Simple from<br /><span>start to launch.</span></h2></div><div className="steps">{steps.map(([number, title, body]) => <div className="step" key={number}><span className="step-number">{number}</span><h3>{title}</h3><p>{body}</p></div>)}</div></section>
 }
 
-function Contact() { return <section className="contact-section" id="contact"><div className="contact-inner"><SectionLabel>Have a project?</SectionLabel><h2>Let&apos;s build something<br /><em>good together.</em></h2><a className="button button-primary" href="mailto:tahielpeed@gmail.com?subject=Let%27s%20work%20together">Start a conversation <ArrowUpRight /></a><div className="contact-details"><a href="mailto:tahielpeed@gmail.com">tahielpeed@gmail.com</a><a href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight /></a><span>+54 9 11 2464-7227</span></div><p className="location">Based in Argentina, working with teams in the US and Europe.</p></div></section> }
+function Contact() { return <section className="contact-section" id="contact"><div className="contact-inner"><SectionLabel>Have a project?</SectionLabel><h2>Let&apos;s build something<br /><em>good together.</em></h2><a className="button button-primary" href={calendlyUrl} target="_blank" rel="noreferrer">Start a conversation <ArrowUpRight /></a><div className="contact-details"><a href="mailto:tahielpeed@gmail.com">tahielpeed@gmail.com</a><a href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight /></a><span>+54 9 11 2464-7227</span></div><p className="location">Based in Argentina, working with teams in the US and Europe.</p></div></section> }
 
 function Footer() { return <footer className="site-footer"><span>© 2026 Tahiel Pedevilla</span><span>Made with care from Argentina</span><div><a href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a><a href="mailto:tahielpeed@gmail.com">Email</a></div></footer> }
 
