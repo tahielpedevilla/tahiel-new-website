@@ -16,13 +16,9 @@ const projects: Project[] = [
   { name: 'We Are Posta', type: 'Webflow', description: 'A bold studio site built from a Figma file.', tone: 'orange', url: 'https://weareposta.com' },
   { name: 'Datavant', type: 'Webflow', description: 'A focused microsite for health data.', tone: 'green', url: 'https://datavant.com' },
   { name: 'Future of Health Data', type: 'Webflow', description: 'A clear platform for the future of health data.', tone: 'cyan', url: 'https://www.futureofhealthdata.org/' },
-  { name: 'Datavant Guide to RADV Audit Preparedness', type: 'Webflow', description: 'A practical guide made easier to navigate.', tone: 'blue', url: 'https://guide-to-radv-audit-preparedness.webflow.io/' },
-  { name: 'Websamples Microsite (Iodine Software)', type: 'Webflow', description: 'A focused microsite for a healthcare software team.', tone: 'violet', url: 'https://websamples-microsite.webflow.io/iodine-software' },
   { name: 'Varney Inc', type: 'WordPress', description: 'A flexible marketing site, easy to update.', tone: 'navy', url: 'https://varneyinc.com' },
   { name: 'Tuscan Gardens', type: 'WordPress', description: 'A warm digital home for senior living.', tone: 'olive', url: 'https://tuscangardens.com' },
   { name: 'Latte Agency', type: 'React', description: 'A fast and playful agency experience.', tone: 'cream', url: 'https://latteagency.com' },
-  { name: 'Yolanda Viajando', type: 'React', description: 'A personal travel site with lots of character.', tone: 'coral', url: 'https://yolandaviajando.com' },
-  { name: 'Marqui ARW Boda', type: 'React', description: 'A warm, memorable site for a wedding celebration.', tone: 'pink', url: 'https://marqui-arw-boda.vercel.app/' },
   { name: 'Errepar', type: 'HTML / CSS / JS', description: 'A clean landing page with a lot of detail.', tone: 'lime', url: 'https://errepar.com' },
   { name: 'Jemersoft', type: 'HTML / CSS / JS', description: 'A crisp digital home for a technology team.', tone: 'green', url: 'https://www.jemersoft.com/' },
 ]
@@ -57,7 +53,7 @@ function ProjectCard({ project }: { project: Project }) {
   const screenshotUrl = `https://api.microlink.io?url=${encodeURIComponent(project.url)}&screenshot=true&screenshot.fullPage=false&screenshot.viewport.width=1440&screenshot.viewport.height=900&meta=false&embed=screenshot.url`
   return <a className={`project-card ${project.tone}`} href={project.url} target="_blank" rel="noreferrer" aria-label={`View ${project.name} project`} key={project.name}>
     <div className="project-art">
-      {!imageFailed && <img src={screenshotUrl} alt={`Screenshot of the ${project.name} homepage`} loading="lazy" onError={() => setImageFailed(true)} />}
+      {!imageFailed && <img src={screenshotUrl} alt="" loading="lazy" onError={() => setImageFailed(true)} />}
       {imageFailed && <span className="art-word">{project.name.split(' ')[0]}</span>}
       <span className="project-overlay" />
       <span className="visit">Visit site <ArrowUpRight /></span>
@@ -70,7 +66,7 @@ function Projects() {
   const filters = ['All', 'Webflow', 'WordPress', 'React', 'HTML / CSS / JS'];
   const [active, setActive] = useState('All')
   const visible = useMemo(() => active === 'All' ? projects : projects.filter(p => p.type === active), [active])
-  return <section className="section-wrap work-section" id="work"><div className="work-top"><div><SectionLabel>Selected work</SectionLabel><h2>A few things I&apos;ve<br /><span>helped build.</span></h2></div><p>Real projects for real teams.<br />Hover to take a look.</p></div><div className="filters" role="tablist" aria-label="Filter projects">{filters.map(filter => <button className={active === filter ? 'active' : ''} key={filter} onClick={() => setActive(filter)} role="tab" aria-selected={active === filter}>{filter}</button>)}</div><div className="project-grid">{visible.map(project => <ProjectCard project={project} key={project.name} />)}</div></section>
+  return <section className="section-wrap work-section" id="work"><div className="work-top"><div><SectionLabel>Selected work</SectionLabel><h2>A few things I&apos;ve<br /><span>helped build.</span></h2></div><p>Real projects for real teams.<br />Choose a category to explore.</p></div><div className="filters" role="tablist" aria-label="Filter projects">{filters.map(filter => <button type="button" className={active === filter ? 'active' : ''} key={filter} onClick={() => setActive(filter)} role="tab" aria-selected={active === filter} aria-controls="project-results" id={`filter-${filter.toLowerCase().replaceAll(' ', '-')}`}>{filter}</button>)}</div><p className="results-count" aria-live="polite">Showing {visible.length} {visible.length === 1 ? 'project' : 'projects'}{active !== 'All' ? ` in ${active}` : ''}.</p><div className="project-grid" id="project-results" role="tabpanel" aria-labelledby={`filter-${active.toLowerCase().replaceAll(' ', '-')}`}>{visible.map(project => <ProjectCard project={project} key={project.name} />)}</div></section>
 }
 
 function Process() {
