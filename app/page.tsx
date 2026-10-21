@@ -1,5 +1,6 @@
 'use client'
 
+import { getCalApi } from '@calcom/embed-react'
 import { useEffect, useMemo, useState } from 'react'
 
 const tools = [
@@ -15,19 +16,18 @@ const tools = [
 type Project = { name: string; type: string; description: string; url: string }
 
 const projects: Project[] = [
-  { name: 'Dolfin Partners', type: 'Webflow', description: 'A clear, confident site for a finance team.', url: 'https://dolfinpartners.com' },
-  { name: 'Purdy + Muroff', type: 'Webflow', description: 'A polished home for a real estate group.', url: 'https://purdymuroff.com' },
-  { name: 'Capital Cars Reading', type: 'Webflow', description: 'A site that helps people find their next car.', url: 'https://capitalcarsreading.co.uk' },
-  { name: 'Ironcloud', type: 'Webflow', description: 'A sharper digital presence for a cloud partner.', url: 'https://ironcloud.co.uk' },
-  { name: 'Flamingo Homes', type: 'Webflow', description: 'Friendly, simple, and made to convert.', url: 'https://flamingohomes.co.uk' },
-  { name: 'We Are Posta', type: 'Webflow', description: 'A bold studio site built from a Figma file.', url: 'https://weareposta.com' },
-  { name: 'Datavant', type: 'Webflow', description: 'A focused microsite for health data.', url: 'https://datavant.com' },
+  { name: 'Dolfin Partners', type: 'Webflow', description: 'A clear, confident site for a finance team.', url: 'https://www.dolfinpartners.com/' },
+  { name: 'Purdy + Muroff', type: 'Webflow', description: 'A polished home for a real estate group.', url: 'https://www.purdymuroff.com/' },
+  { name: 'Capital Cars Reading', type: 'Webflow', description: 'A site that helps people find their next car.', url: 'https://www.capitalcarsreading.co.uk/' },
+  { name: 'Ironcloud', type: 'Webflow', description: 'A sharper digital presence for a cloud partner.', url: 'https://www.ironcloud.co/' },
+  { name: 'Flamingo Homes', type: 'Webflow', description: 'Friendly, simple, and made to convert.', url: 'https://www.flamingohomes.com/' },
+  { name: 'We Are Posta', type: 'Webflow', description: 'A bold studio site built from a Figma file.', url: 'https://www.weareposta.com/' },
+  { name: 'Datavant', type: 'Webflow', description: 'A focused microsite for health data.', url: 'https://www.datavant.com/' },
   { name: 'Future of Health Data', type: 'Webflow', description: 'A clear platform for the future of health data.', url: 'https://www.futureofhealthdata.org/' },
-  { name: 'Varney Inc', type: 'WordPress', description: 'A flexible marketing site, easy to update.', url: 'https://varneyinc.com' },
-  { name: 'Tuscan Gardens', type: 'WordPress', description: 'A warm digital home for senior living.', url: 'https://tuscangardens.com' },
-  { name: 'Latte Agency', type: 'React', description: 'A fast and playful agency experience.', url: 'https://latteagency.com' },
-  { name: 'Errepar', type: 'HTML / CSS / JS', description: 'A clean landing page with a lot of detail.', url: 'https://errepar.com' },
-  { name: 'Jemersoft', type: 'HTML / CSS / JS', description: 'A crisp digital home for a technology team.', url: 'https://www.jemersoft.com/' },
+  { name: 'Varney Inc', type: 'WordPress', description: 'A flexible marketing site, easy to update.', url: 'https://www.varneyinc.com/' },
+  { name: 'Tuscan Gardens', type: 'WordPress', description: 'A warm digital home for senior living.', url: 'https://tuscangardens.com/' },
+  { name: 'Latte Agency', type: 'React', description: 'A fast and playful agency experience.', url: 'https://latteagency.com/' },
+  { name: 'Errepar', type: 'HTML / CSS / JS', description: 'A clean landing page with a lot of detail.', url: 'https://errepar.com/' }
 ]
 
 function ArrowUpRight() { return <span aria-hidden="true" className="arrow arrow-up-right" /> }
@@ -35,48 +35,35 @@ function ArrowRight() { return <span aria-hidden="true" className="arrow arrow-r
 
 function CalBookingSetup() {
   useEffect(() => {
-    const calWindow = window as typeof window & {
-      Cal?: ((...args: unknown[]) => void) & {
-        config?: { forwardQueryParams?: boolean }
-        loaded?: boolean
-        ns?: Record<string, ((...args: unknown[]) => void) & { q?: unknown[] }>
-        q?: unknown[]
-      }
-    }
-    const documentRef = document
-    const cal = calWindow.Cal || Object.assign((...args: unknown[]) => {
-      const currentCal = calWindow.Cal
-      if (!currentCal) return
-      currentCal.q = currentCal.q || []
-      currentCal.q.push(args)
-    }, { q: [] as unknown[] })
-
-    calWindow.Cal = cal
-    cal('init', 'intro', { origin: 'https://app.cal.com' })
-    cal.config = cal.config || {}
-    cal.config.forwardQueryParams = true
-
-    if (!cal.loaded) {
-      const script = documentRef.createElement('script')
-      script.type = 'text/javascript'
-      script.src = 'https://app.cal.com/embed/embed.js'
-      documentRef.head.appendChild(script)
-      cal.loaded = true
-    }
-
-    cal.ns = cal.ns || {}
-    cal.ns.intro = cal.ns.intro || Object.assign((...args: unknown[]) => {
-      cal.ns?.intro?.q?.push(args)
-    }, { q: [] as unknown[] })
-    cal.ns.intro('ui', {
-      theme: 'dark',
-      cssVarsPerTheme: { light: { 'cal-brand': '#d4f36a' }, dark: { 'cal-brand': '#d4f36a' } },
-      hideEventTypeDetails: true,
-      layout: 'month_view',
-    })
+    void (async () => {
+      const cal = await getCalApi({ namespace: 'intro' })
+      cal('ui', {
+        hideEventTypeDetails: false,
+        layout: 'month_view',
+        theme: 'dark',
+        cssVarsPerTheme: {
+          light: { 'cal-brand': '#d4f36a' },
+          dark: { 'cal-brand': '#d4f36a' },
+        },
+      })
+    })()
   }, [])
 
   return null
+}
+
+function CalBookingButton({ children }: { children: React.ReactNode }) {
+  return (
+    <button
+      type="button"
+      className="button button-primary"
+      data-cal-namespace="intro"
+      data-cal-link="tahielpedevilla/intro"
+      data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'
+    >
+      {children}
+    </button>
+  )
 }
 function SectionLabel({ children }: { children: React.ReactNode }) { return <p className="section-label"><span />{children}</p> }
 
@@ -87,7 +74,7 @@ function Header() {
 }
 
 function Hero() {
-  return <section className="hero section-wrap" id="top"><div className="hero-copy"><div className="status"><span className="status-dot" />Available for new projects</div><h1>Need an extra dev for your <em>web projects?</em> I&apos;ve got you.</h1><p className="hero-lede">I help agencies and marketing teams build, fix, and launch websites. Your stack, your process, your client — I fit right in.</p><div className="hero-actions"><a className="button button-primary" href={undefined} data-cal-link="tahielpedevilla/intro" data-cal-namespace="intro" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":true,"theme":"dark"}'>Book a quick call <ArrowUpRight /></a><a className="text-link" href="#work">See my work <span>↓</span></a></div></div><div className="hero-side"><div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="hero-card"><span className="card-kicker">CURRENTLY</span><strong>Building good things<br />with good people.</strong><span className="card-line" /><small>Remote from Argentina<br />for teams everywhere</small></div></div><div className="tool-strip" aria-label="Tools and platforms"><span className="tool-intro">I work with</span>{tools.map(tool => <span className="tool" key={tool.name}><img src={`https://cdn.simpleicons.org/${tool.icon}/a1a29e`} alt="" aria-hidden="true" />{tool.name}</span>)}</div></section>
+  return <section className="hero section-wrap" id="top"><div className="hero-copy"><div className="status"><span className="status-dot" />Available for new projects</div><h1>Need an extra dev for your <em>web projects?</em> I&apos;ve got you.</h1><p className="hero-lede">I help agencies and marketing teams build, fix, and launch websites. Your stack, your process, your client — I fit right in.</p><div className="hero-actions"><CalBookingButton>Book a quick call <ArrowUpRight /></CalBookingButton><a className="text-link" href="#work">See my work <span>↓</span></a></div></div><div className="hero-side"><div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="hero-card"><span className="card-kicker">CURRENTLY</span><strong>Building good things<br />with good people.</strong><span className="card-line" /><small>Remote from Argentina<br />for teams everywhere</small></div></div><div className="tool-strip" aria-label="Tools and platforms"><span className="tool-intro">I work with</span>{tools.map(tool => <span className="tool" key={tool.name}><img src={`https://cdn.simpleicons.org/${tool.icon}/a1a29e`} alt="" aria-hidden="true" />{tool.name}</span>)}</div></section>
 }
 
 function ProblemSolution() {
@@ -127,11 +114,7 @@ function Projects() {
 
 function FeaturedWork() {
   const featured = projects.slice(0, 2)
-  return <section className="section-wrap featured-section" aria-labelledby="featured-title"><div className="featured-head"><SectionLabel>Featured projects</SectionLabel><h2 id="featured-title">The work behind<br /><span>the screenshots.</span></h2><p>A closer look at how I help teams ship with more clarity, speed, and confidence.</p></div><div className="case-grid">{featured.map((project, index) => <article className="case-card" key={project.name}><div className="case-meta"><span>0{index + 1}</span><span>{project.type}</span></div><h3>{project.name}</h3><div className="case-details"><div><span>Challenge</span><p>{index === 0 ? 'Turn a complex finance offering into a clear, credible digital experience.' : 'Create a polished real estate presence that feels easy to trust.'}</p></div><div><span>Contribution</span><p>Structure, responsive build, CMS setup, and a careful handoff for the team.</p></div></div><a className="text-link" href={project.url} target="_blank" rel="noreferrer">View live project <ArrowUpRight /></a></article>)}</div></section>
-}
-
-function SocialProof() {
-  return <section className="section-wrap proof-section" aria-labelledby="proof-title"><div><SectionLabel>Good people, good work</SectionLabel><h2 id="proof-title">A reliable pair<br /><span>of extra hands.</span></h2></div><div className="proof-content"><blockquote>“Tahiel is the kind of developer you want on a busy project: thoughtful, fast, and easy to trust with the details.”</blockquote><p className="proof-attribution">— A partner from a recent agency project</p><a className="button button-secondary" href="#contact">Let&apos;s talk about your project <ArrowUpRight /></a></div></section>
+  return <section className="section-wrap featured-section" aria-labelledby="featured-title"><div className="featured-head"><SectionLabel>Featured projects</SectionLabel><h2 id="featured-title">The work behind<br /><span>the screenshots.</span></h2><p>A closer look at how I help teams ship with more clarity, speed, and confidence.</p></div><div className="case-grid">{featured.map((project, index) => <article className="case-card" key={project.name}><div className="case-meta"><span>0{index + 1}</span><span>{project.type}</span></div><h3>{project.name}</h3><div className="case-details"><div><span>Challenge</span><p>{index === 0 ? 'Turn AI-generated HTML into a complete 9 page Webflow site on a tight timeline.' : 'Create a polished real estate presence that feels easy to trust.'}</p></div><div><span>Contribution</span><p>{index === 0 ? 'Manually rebuilt the pages in Webflow and delivered the site in about a week.' : 'Structure, responsive build, CMS setup, and a careful handoff for the team.'}</p></div></div><a className="text-link" href={project.url} target="_blank" rel="noreferrer">View live project <ArrowUpRight /></a></article>)}</div></section>
 }
 
 function Process() {
@@ -139,8 +122,8 @@ function Process() {
   return <section className="section-wrap process-section" id="process"><div className="process-head"><SectionLabel>How we work</SectionLabel><h2>Simple from<br /><span>start to launch.</span></h2></div><div className="steps">{steps.map(([number, title, body]) => <div className="step" key={number}><span className="step-number">{number}</span><h3>{title}</h3><p>{body}</p></div>)}</div></section>
 }
 
-function Contact() { return <section className="contact-section" id="contact"><div className="contact-inner"><SectionLabel>Have a project?</SectionLabel><h2>Let&apos;s build something<br /><em>good together.</em></h2><a className="button button-primary" href={undefined} data-cal-link="tahielpedevilla/intro" data-cal-namespace="intro" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":true,"theme":"dark"}'>Start a conversation <ArrowUpRight /></a><div className="contact-details"><a href="mailto:tahielpeed@gmail.com">tahielpeed@gmail.com</a><span>+54 9 11 2464-7227</span></div><p className="location">Based in Argentina, working with teams in the US and Europe.</p></div></section> }
+function Contact() { return <section className="contact-section" id="contact"><div className="contact-inner"><SectionLabel>Have a project?</SectionLabel><h2>Let&apos;s work <em> together.</em></h2><CalBookingButton>Book a quick call <ArrowUpRight /></CalBookingButton><div className="contact-details"><a href="mailto:tahielpeed@gmail.com">tahielpeed@gmail.com</a><span>+54 9 11 2464-7227</span></div><p className="location">Based in Argentina, working with teams in the US and Europe.</p></div></section> }
 
-function Footer() { return <footer className="site-footer"><span>© 2026 Tahiel Pedevilla</span><span>Made with care from Argentina</span><div><a href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a><a href="mailto:tahielpeed@gmail.com">Email</a></div></footer> }
+function Footer() { return <footer className="site-footer"><span>© {new Date().getFullYear()} Tahiel Pedevilla</span><span>Made with ❤️ from Argentina</span><div><a href="https://www.linkedin.com/in/tahiel-pedevilla/" target="_blank" rel="noreferrer">LinkedIn</a><a href="mailto:tahielpeed@gmail.com">Email</a></div></footer> }
 
-export default function Page() { return <main><CalBookingSetup /><Header /><Hero /><ProblemSolution /><WhyMe /><Stack /><Projects /><FeaturedWork /><SocialProof /><Process /><Contact /><Footer /></main> }
+export default function Page() { return <main><CalBookingSetup /><Header /><Hero /><ProblemSolution /><WhyMe /><Stack /><Projects /><FeaturedWork /><Process /><Contact /><Footer /></main> }
