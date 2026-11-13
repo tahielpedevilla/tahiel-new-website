@@ -4,8 +4,17 @@ import './globals.css'
 
 export const metadata: Metadata = {
   title: 'Tahiel Pedevilla — Freelance Web Developer for Agencies',
-  description: 'A reliable freelance web developer for agencies and marketing teams. Webflow, WordPress, Framer, React, Next.js, and more.',
-  generator: 'v0.app',
+  description: 'Freelance web developer helping agencies and marketing teams build, fix, and launch websites with Webflow, WordPress, Framer, React, and Next.js.',
+  openGraph: {
+    title: 'Tahiel Pedevilla — Freelance Web Developer for Agencies',
+    description: 'Freelance web developer helping agencies and marketing teams build, fix, and launch websites.',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Tahiel Pedevilla — Freelance Web Developer for Agencies',
+    description: 'Freelance web developer helping agencies and marketing teams build, fix, and launch websites.',
+  },
 }
 
 export const viewport: Viewport = {
