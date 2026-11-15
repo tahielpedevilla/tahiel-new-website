@@ -2,13 +2,15 @@
 
 import { getCalApi } from '@calcom/embed-react'
 import { gsap } from 'gsap'
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import ContactForm from './components/ContactForm'
 
-const tools = [
+const primaryTools = [
   { name: 'Webflow', icon: '/images/tools/webflow.svg' },
   { name: 'WordPress', icon: '/images/tools/wordpress.svg' },
-  { name: 'Framer', icon: '/images/tools/framer.svg' },
+]
+
+const secondaryTools = [
   { name: 'React', icon: '/images/tools/react.svg' },
   { name: 'Next.js', icon: '/images/tools/nextjs.svg' },
   { name: 'Figma', icon: '/images/tools/figma.svg' },
@@ -17,17 +19,14 @@ const tools = [
 
 type Project = { name: string; type: string; url: string; image: string }
 
+// This list controls which projects appear in Selected work; keep it to six or fewer.
 const projects: Project[] = [
   { name: 'Dolfin Partners', type: 'Webflow', url: 'https://www.dolfinpartners.com/', image: '/images/projects/dolphin-partners.webp' },
   { name: 'Purdy + Muroff', type: 'Webflow', url: 'https://www.purdymuroff.com/', image: '/images/projects/purdy-muroff.webp' },
   { name: 'Capital Cars Reading', type: 'Webflow', url: 'https://www.capitalcarsreading.co.uk/', image: '/images/projects/capital-cars.webp' },
   { name: 'Ironcloud', type: 'Webflow', url: 'https://www.ironcloud.co/', image: '/images/projects/ironcloud.webp' },
-  { name: 'Flamingo Homes', type: 'Webflow', url: 'https://www.flamingohomes.com/', image: '/images/projects/flamingo-homes.webp' },
-  { name: 'We Are Posta', type: 'Webflow', url: 'https://www.weareposta.com/', image: '/images/projects/posta-studio.webp' },
-  { name: 'Datavant', type: 'Webflow', url: 'https://www.datavant.com/', image: '/images/projects/datavant.webp' },
   { name: 'Varney Inc', type: 'WordPress', url: 'https://www.varneyinc.com/', image: '/images/projects/varney.webp' },
   { name: 'Tuscan Gardens', type: 'WordPress', url: 'https://tuscangardens.com/', image: '/images/projects/tuscan-gardens.webp' },
-  { name: 'Errepar', type: 'HTML / CSS / JS', url: 'https://errepar.com/', image: '/images/projects/errepar.webp' }
 ]
 
 function CalBookingSetup() {
@@ -169,6 +168,7 @@ function Header() {
       <a href="#top" className="brand" aria-label="Tahiel Pedevilla home">Tahiel Pedevilla</a>
       <nav className="desktop-navigation" aria-label="Primary navigation">
         <a href="#work">Work</a>
+        <a href="#stack">About</a>
         <a href="#process">Process</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -196,6 +196,7 @@ function Header() {
         onKeyDown={handleMenuKeyDown}
       >
         <a className="mobile-menu-link" href="#work" onClick={() => closeMenu(true)}>Work</a>
+        <a className="mobile-menu-link" href="#stack" onClick={() => closeMenu(true)}>About</a>
         <a className="mobile-menu-link" href="#process" onClick={() => closeMenu(true)}>Process</a>
         <a className="mobile-menu-link" href="#contact" onClick={() => closeMenu(true)}>Contact</a>
         <a className="mobile-menu-cta" href="#contact" onClick={() => closeMenu(true)}>Let&apos;s talk</a>
@@ -210,37 +211,38 @@ function Hero() {
       <div className="hero-copy" data-reveal-stagger>
         <h1>Need an extra dev for your <em>web projects?</em> I&apos;ve got you.</h1>
         <p className="hero-lede">I help agencies and marketing teams build, fix, and launch websites. Your stack, your process, your client — I fit right in.</p>
+        <div className="hero-white-label">
+          <span>White-label development</span>
+          <p>Your brand, your client, your process.</p>
+        </div>
         <div className="hero-actions">
           <CalBookingButton>Book a quick call</CalBookingButton>
-          <a className="text-link" href="#work">See my work <span>↓</span></a>
+          <a className="text-link" href="#featured">See my work <span>↓</span></a>
         </div>
       </div>
-      <div className="tool-strip" data-reveal-stagger>
+      <div className="tool-strip" data-reveal-stagger aria-label="Tools and platforms">
         <span className="tool-intro">I work with</span>
-        {tools.map(tool => (
-          <span className="tool" key={tool.name}>
-            <img src={tool.icon} alt="" aria-hidden="true" onError={event => { event.currentTarget.hidden = true }} />
-            {tool.name}
-          </span>
-        ))}
+        <div className="tool-list">
+          {[...primaryTools, ...secondaryTools].map(tool => (
+            <span className="tool" key={tool.name}>
+              <img src={tool.icon} alt="" aria-hidden="true" onError={event => { event.currentTarget.hidden = true }} />
+              {tool.name}
+            </span>
+          ))}
+        </div>
       </div>
     </section>
   )
 }
 
-function ProblemSolution() {
-  const rows = [['Team at capacity', 'I pick up development tasks and get started quickly.'], ['Different stack every time', 'Webflow, WordPress, Framer, React — I work with what the project needs.'], ['Need flexible support', 'Bring me in for project-based work, without adding a full-time hire.']]
-  return <section className="section-wrap problem-section"><div className="section-heading" data-reveal><h2>More capacity<br /><span>for your team.</span></h2><p>Web development support that fits around your projects.</p></div><ul className="problem-list" data-reveal-stagger>{rows.map(([problem, solution]) => <li className="problem-card" key={problem}><h3>{problem}</h3><div className="problem-response"><p>{solution}</p></div></li>)}</ul></section>
-}
-
 function WhyMe() {
-  const reasons = [['I adapt to your stack', 'I’m not only a Webflow dev. I use what makes sense for the project.'], ['Fast and clean', 'Good structure, clean code, and no weird surprises six months later.'], ['Easy to work with', 'Slack, Loom, quick calls — simple communication and clear updates.'], ['White-label friendly', 'Your brand, your client, your process. I can work quietly behind the scenes.']]
-  return <section className="section-wrap why-section"><div className="why-intro" data-reveal><h2>A dev who makes<br /><span>your job easier.</span></h2></div><div className="reason-list" data-reveal-stagger>{reasons.map(([title, body]) => <div className="reason" key={title}><div><h3>{title}</h3><p>{body}</p></div></div>)}</div></section>
+  const reasons = [['I adapt to your stack', 'I use the tools that make sense for the project.'], ['Fast and clean', 'Clear structure, maintainable builds, and no surprises at handoff.'], ['Easy to work with', 'Quick updates, straightforward communication, and a reliable handoff.']]
+  return <section className="section-wrap why-section" aria-labelledby="why-title"><div className="why-intro" data-reveal><h2 id="why-title">A dev who makes<br /><span>your job easier.</span></h2></div><div className="reason-list" data-reveal-stagger>{reasons.map(([title, body]) => <div className="reason" key={title}><div><h3>{title}</h3><p>{body}</p></div></div>)}</div></section>
 }
 
 function Stack() {
   const services = [['Build', 'Turn a brief, design, or Figma into a working website.'], ['Fix', 'Take care of updates and issues on a site that’s already live.'], ['Support', 'Join your team for development tasks as projects come up.']]
-  return <section className="section-wrap stack-section"><div data-reveal><SectionLabel>Where I can step in</SectionLabel><h2 className="capability-heading">Build, fix, or<br /><span>keep things moving.</span></h2></div><ul className="capability-list" data-reveal-stagger>{services.map(([title, description]) => <li className="capability-item" key={title}><h3>{title}</h3><p>{description}</p></li>)}</ul></section>
+  return <section className="section-wrap stack-section" id="stack"><div data-reveal><SectionLabel>Where I can step in</SectionLabel><h2 className="capability-heading">Build, fix, or<br /><span>keep things moving.</span></h2></div><ul className="capability-list" data-reveal-stagger>{services.map(([title, description]) => <li className="capability-item" key={title}><h3>{title}</h3><p>{description}</p></li>)}</ul></section>
 }
 
 function ProjectCard({ project }: { project: Project }) {
@@ -250,14 +252,28 @@ function ProjectCard({ project }: { project: Project }) {
 
   useEffect(() => {
     const image = imageRef.current
-    if (!image?.complete) return
-    if (image.naturalWidth > 0) setImageLoaded(true)
-    else setImageFailed(true)
+    if (!image) return
+
+    const handleLoad = () => setImageLoaded(true)
+    const handleError = () => setImageFailed(true)
+
+    if (image.complete) {
+      if (image.naturalWidth > 0) handleLoad()
+      else handleError()
+      return
+    }
+
+    image.addEventListener('load', handleLoad, { once: true })
+    image.addEventListener('error', handleError, { once: true })
+    return () => {
+      image.removeEventListener('load', handleLoad)
+      image.removeEventListener('error', handleError)
+    }
   }, [])
 
   return <a className="project-card" href={project.url} target="_blank" rel="noreferrer" aria-label={`View ${project.name} project`} key={project.name}>
     <div className="project-art">
-      {!imageFailed && <img ref={imageRef} src={project.image} alt="" className={imageLoaded ? 'is-loaded' : ''} loading="lazy" decoding="async" onLoad={() => setImageLoaded(true)} onError={() => setImageFailed(true)} />}
+      {!imageFailed && <img ref={imageRef} src={project.image} alt="" className={imageLoaded ? 'is-loaded' : ''} loading="lazy" decoding="async" />}
       {imageFailed && <span className="art-word">{project.name.split(' ')[0]}</span>}
       <span className="project-type">{project.type}</span>
       <div className="project-info"><h3>{project.name}</h3></div>
@@ -266,40 +282,37 @@ function ProjectCard({ project }: { project: Project }) {
 }
 
 function Projects() {
-  const filters = ['All', 'Webflow', 'WordPress', 'React', 'HTML / CSS / JS'];
-  const [active, setActive] = useState('All')
-  const visible = useMemo(() => active === 'All' ? projects : projects.filter(p => p.type === active), [active])
-
-  const handleFilterKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    if (!(event.target instanceof HTMLButtonElement)) return
-
-    const tabs = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]'))
-    const currentIndex = tabs.indexOf(event.target)
-    if (currentIndex < 0) return
-
-    let nextIndex: number | undefined
-    if (event.key === 'ArrowRight') nextIndex = (currentIndex + 1) % tabs.length
-    else if (event.key === 'ArrowLeft') nextIndex = (currentIndex - 1 + tabs.length) % tabs.length
-    else if (event.key === 'Home') nextIndex = 0
-    else if (event.key === 'End') nextIndex = tabs.length - 1
-
-    if (nextIndex === undefined) return
-
-    event.preventDefault()
-    const nextTab = tabs[nextIndex]
-    nextTab.focus()
-    setActive(nextTab.dataset.filter ?? filters[0])
-  }
-
-  return <section className="section-wrap work-section" id="work"><div className="work-top" data-reveal><div><SectionLabel>Selected work</SectionLabel><h2>A few things I&apos;ve<br /><span>helped build.</span></h2></div><p>Real projects for real teams.<br />Choose a category to explore.</p></div><div className="filters" role="tablist" aria-label="Filter projects" data-reveal onKeyDown={handleFilterKeyDown}>{filters.map(filter => <button type="button" className={active === filter ? 'active' : ''} key={filter} onClick={() => setActive(filter)} role="tab" data-filter={filter} aria-selected={active === filter} aria-controls="project-results" tabIndex={active === filter ? 0 : -1} id={`filter-${filter.toLowerCase().replaceAll(' ', '-')}`}>{filter}</button>)}</div><p className="results-count" aria-live="polite" data-reveal>Showing {visible.length} {visible.length === 1 ? 'project' : 'projects'}{active !== 'All' ? ` in ${active}` : ''}.</p><div className="project-grid" id="project-results" role="tabpanel" aria-labelledby={`filter-${active.toLowerCase().replaceAll(' ', '-')}`} data-reveal-stagger>{visible.map(project => <ProjectCard project={project} key={project.name} />)}</div></section>
+  return <section className="section-wrap work-section" id="work" aria-labelledby="work-title"><div className="work-top" data-reveal><div><SectionLabel>Selected work</SectionLabel><h2 id="work-title">A few things I&apos;ve<br /><span>helped build.</span></h2></div><p>A selection of projects built with agency and marketing teams.</p></div><div className="project-grid" data-reveal-stagger>{projects.slice(0, 6).map(project => <ProjectCard project={project} key={project.name} />)}</div></section>
 }
 
 function FeaturedWork() {
   const featured = [
-    { project: projects[0], outcome: 'A 9-page Webflow site, delivered in about a week.', detail: 'Rebuilt the AI-generated HTML manually in Webflow.' },
-    { project: projects[1], outcome: 'A polished website for a real estate group.', detail: 'Handled structure, responsive build, CMS setup, and team handoff.' },
+    {
+      project: projects[0],
+      headline: 'From HTML to Webflow in 7 days.',
+      problem: 'A partner agency needed a 9-page HTML build turned into a production Webflow site in record time.',
+      work: 'Rebuilt all 9 pages in Webflow with a reusable class system, CMS-connected components and subtle animations. Built a component for live business data; the client\'s team handled the integration.',
+      result: 'Live in 7 days. Clean, easy to edit, and all content updatable from the CMS.',
+    },
+    {
+      project: projects[3],
+      headline: 'From a single landing page to a full site.',
+      problem: 'A partner agency\'s client had a landing page and needed it expanded with new pages (Solutions, Work with us, Company).',
+      work: 'Translated the new designs into Webflow pages, built reusable CMS-connected components, cleaned up the existing build, improved the class system, added simple animations and ran SEO checks.',
+      result: 'A scalable, better-organized site the team can keep extending.',
+    },
   ]
-  return <section className="section-wrap featured-section" aria-labelledby="featured-title"><div className="featured-head" data-reveal><SectionLabel>Featured projects</SectionLabel><h2 id="featured-title">A few projects,<br /><span>up close.</span></h2><p>A closer look at how I help teams ship with more clarity, speed, and confidence.</p></div><div className="case-grid" data-reveal-stagger>{featured.map(({ project, outcome, detail }) => <article className="case-card" key={project.name}><div className="case-meta"><span>{project.type}</span></div><h3>{project.name}</h3><p className="case-outcome">{outcome}</p><p className="case-proof">{detail}</p><a className="text-link" href={project.url} target="_blank" rel="noreferrer">View live project</a></article>)}</div></section>
+  return <section className="section-wrap featured-section" id="featured" aria-labelledby="featured-title"><div className="featured-head" data-reveal><SectionLabel>Featured projects</SectionLabel><h2 id="featured-title">A few projects,<br /><span>up close.</span></h2><p>Selected case studies with the challenge, the work, and the outcome.</p></div><div className="case-grid" data-reveal-stagger>{featured.map(({ project, headline, problem, work, result }) => <article className="case-card" key={project.name}>
+    <div className="case-meta"><span>WEBFLOW</span></div>
+    <p className="case-project-name">{project.name}</p>
+    <h3 className="case-headline">{headline}</h3>
+    <dl className="case-fields"><div><dt>Problem</dt><dd>{problem}</dd></div><div><dt>What I did</dt><dd>{work}</dd></div><div><dt>Result</dt><dd>{result}</dd></div></dl>
+    <a className="text-link" href={project.url} target="_blank" rel="noreferrer">View live project</a>
+  </article>)}</div></section>
+}
+
+function Offer() {
+  return <section className="section-wrap offer-section" aria-labelledby="offer-title"><div data-reveal><SectionLabel>A low-risk first step</SectionLabel><h2 id="offer-title">Start with one<br /><span>well-scoped task.</span></h2></div><div className="offer-content" data-reveal><p>We&apos;ll agree on the scope, timeline, and price before I start. If it&apos;s a good fit, we can plan the next step together.</p></div></section>
 }
 
 function Process() {
@@ -405,5 +418,5 @@ export default function Page() {
     }
   }, [])
 
-  return <main ref={mainRef}><CalBookingSetup /><Header /><Hero /><ProblemSolution /><WhyMe /><Stack /><Projects /><FeaturedWork /><Process /><Contact /><Footer /></main>
+  return <main ref={mainRef}><CalBookingSetup /><Header /><Hero /><FeaturedWork /><Projects /><Stack /><WhyMe /><Process /><Offer /><Contact /><Footer /></main>
 }

@@ -32,7 +32,7 @@ export default function OpenGraphImage() {
           </div>
         </div>
         <div style={{ display: 'flex', color: '#A1A1AA', fontFamily: 'Arial', fontSize: 24 }}>
-          Webflow · WordPress · Framer · React · Next.js
+          Webflow · WordPress · React · Next.js
         </div>
       </div>
     ),

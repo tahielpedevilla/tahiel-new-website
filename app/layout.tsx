@@ -23,7 +23,7 @@ const monoFont = Space_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL('https://tahielpedevilla.com'),
   title: 'Tahiel Pedevilla — Freelance Web Developer for Agencies',
-  description: 'Freelance web developer helping agencies and marketing teams build, fix, and launch websites with Webflow, WordPress, Framer, React, and Next.js.',
+  description: 'Freelance web developer helping agencies and marketing teams build, fix, and launch websites with Webflow and WordPress.',
   openGraph: {
     title: 'Tahiel Pedevilla — Freelance Web Developer for Agencies',
     description: 'Freelance web developer helping agencies and marketing teams build, fix, and launch websites.',
