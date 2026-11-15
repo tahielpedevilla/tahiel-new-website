@@ -59,11 +59,13 @@ export default function ContactForm() {
         <button className="button button-primary" disabled={status === 'sending'} type="submit">
           {status === 'sending' ? 'Sending...' : 'Send message'}
         </button>
+      </div>
+      {(status === 'sent' || status === 'error') && (
         <p aria-live="polite" className={`contact-form-status${status === 'error' ? ' is-error' : ''}`}>
           {status === 'sent' && 'Thanks — your message is on its way.'}
           {status === 'error' && 'Could not send your message. Please try again or email me directly.'}
         </p>
-      </div>
+      )}
     </form>
   )
 }

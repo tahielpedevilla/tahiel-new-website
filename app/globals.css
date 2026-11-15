@@ -1610,10 +1610,7 @@ h2 span,
 
 .contact-form-footer {
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  align-items: center;
-  gap: 12px 18px;
   margin-top: 18px;
 }
 
@@ -1623,7 +1620,7 @@ h2 span,
 }
 
 .contact-form-status {
-  margin: 0;
+  margin: 12px 0 0;
   color: var(--muted);
   font-size: 13px;
   line-height: 1.5;
