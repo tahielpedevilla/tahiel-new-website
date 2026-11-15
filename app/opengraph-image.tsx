@@ -15,23 +15,23 @@ export default function OpenGraphImage() {
           flexDirection: 'column',
           justifyContent: 'space-between',
           padding: '72px',
-          backgroundColor: '#0b0c0c',
-          color: '#f4f4ef',
+          backgroundColor: '#101216',
+          color: '#F4F4F5',
           fontFamily: 'Arial',
         }}
       >
-        <div style={{ display: 'flex', color: '#d4f36a', fontSize: 24, letterSpacing: 8 }}>
+        <div style={{ display: 'flex', color: '#3478F6', fontSize: 24, letterSpacing: 8 }}>
           FREELANCE WEB DEVELOPER
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
           <div style={{ fontFamily: 'Arial', fontSize: 76, fontWeight: 700, letterSpacing: -3 }}>
             Tahiel Pedevilla
           </div>
-          <div style={{ color: '#d4f36a', fontFamily: 'Arial', fontSize: 38, letterSpacing: -1 }}>
+          <div style={{ color: '#3478F6', fontFamily: 'Arial', fontSize: 38, letterSpacing: -1 }}>
             Extra development hands for your team.
           </div>
         </div>
-        <div style={{ display: 'flex', color: '#f4f4ef', fontFamily: 'Arial', fontSize: 24 }}>
+        <div style={{ display: 'flex', color: '#A1A1AA', fontFamily: 'Arial', fontSize: 24 }}>
           Webflow · WordPress · Framer · React · Next.js
         </div>
       </div>
