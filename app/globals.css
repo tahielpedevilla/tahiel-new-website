@@ -2338,6 +2338,6 @@ h2,
   }
 
   .about-photo {
-    max-width: 320px;
+    max-width: none;
   }
 }
