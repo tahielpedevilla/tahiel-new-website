@@ -1248,7 +1248,8 @@ h2 span,
 
 @media (max-width: 800px) {
   .project-card .project-art {
-    height: 260px;
+    height: auto;
+    aspect-ratio: 16/9;
   }
 }
 
