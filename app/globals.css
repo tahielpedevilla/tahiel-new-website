@@ -1547,7 +1547,7 @@ h2 span,
 
 .contact-form {
   width: min(100%, 640px);
-  margin: 32px auto 16px;
+  margin: 32px auto;
   text-align: left;
 }
 
