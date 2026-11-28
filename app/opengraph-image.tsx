@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og'
 
-export const alt = 'Tahiel Pedevilla — Freelance Web Developer for Agencies'
+export const alt = 'Tahiel Pedevilla | Monthly Webflow & WordPress support'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -21,18 +21,18 @@ export default function OpenGraphImage() {
         }}
       >
         <div style={{ display: 'flex', color: '#3478F6', fontSize: 24, letterSpacing: 8 }}>
-          FREELANCE WEB DEVELOPER
+          MONTHLY WEBFLOW & WORDPRESS SUPPORT
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
           <div style={{ fontFamily: 'Arial', fontSize: 76, fontWeight: 700, letterSpacing: -3 }}>
             Tahiel Pedevilla
           </div>
           <div style={{ color: '#3478F6', fontFamily: 'Arial', fontSize: 38, letterSpacing: -1 }}>
-            Extra development hands for your team.
+            Updates, fixes and small changes.
           </div>
         </div>
         <div style={{ display: 'flex', color: '#A1A1AA', fontFamily: 'Arial', fontSize: 24 }}>
-          Webflow · WordPress · React · Next.js
+          Webflow · WordPress
         </div>
       </div>
     ),

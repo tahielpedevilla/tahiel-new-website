@@ -53,11 +53,15 @@ export async function POST(request: Request) {
   const email = isText(payload.email) ? payload.email.trim() : ''
   const message = isText(payload.message) ? payload.message.trim() : ''
   const website = isText(payload.website) ? payload.website.trim() : ''
+  const plan = isText(payload.plan) ? payload.plan.trim() : ''
+  const trap = isText(payload.trap) ? payload.trap.trim() : ''
 
   if (
-    website ||
+    trap ||
     name.length < 1 ||
     name.length > 100 ||
+    website.length < 1 ||
+    website.length > 2000 ||
     email.length > 254 ||
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
     message.length < 10 ||
@@ -86,7 +90,7 @@ export async function POST(request: Request) {
         to: [recipient],
         reply_to: email,
         subject: `Portfolio inquiry from ${name}`,
-        text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
+        text: `Name: ${name}\nEmail: ${email}\nWebsite: ${website}\nPlan: ${plan || 'Not selected'}\n\nMessage:\n${message}`,
       }),
       signal: AbortSignal.timeout(10_000),
     })

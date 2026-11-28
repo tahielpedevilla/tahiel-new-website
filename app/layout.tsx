@@ -22,17 +22,17 @@ const monoFont = Space_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://tahielpedevilla.com'),
-  title: 'Tahiel Pedevilla — Freelance Web Developer for Agencies',
-  description: 'Freelance web developer helping agencies and marketing teams build, fix, and launch websites with Webflow and WordPress.',
+  title: 'Tahiel Pedevilla | Monthly Webflow & WordPress support',
+  description: 'Monthly website support for Webflow and WordPress sites. Updates, fixes and small changes for a fixed price.',
   openGraph: {
-    title: 'Tahiel Pedevilla — Freelance Web Developer for Agencies',
-    description: 'Freelance web developer helping agencies and marketing teams build, fix, and launch websites.',
+    title: 'Tahiel Pedevilla | Monthly Webflow & WordPress support',
+    description: 'Monthly website support for Webflow and WordPress sites. Updates, fixes and small changes for a fixed price.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Tahiel Pedevilla — Freelance Web Developer for Agencies',
-    description: 'Freelance web developer helping agencies and marketing teams build, fix, and launch websites.',
+    title: 'Tahiel Pedevilla | Monthly Webflow & WordPress support',
+    description: 'Monthly website support for Webflow and WordPress sites. Updates, fixes and small changes for a fixed price.',
   },
 }
 
