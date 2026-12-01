@@ -622,23 +622,27 @@ function FAQ() {
 	const questions = [
 		[
 			"What counts as a small change?",
-			"Text and image edits, new sections on existing pages, form fixes and small design tweaks. If a task is bigger, I tell you the hours before I start.",
+			"Text and image edits, new sections on existing pages, form fixes and small design tweaks. If a task will take longer, I'll tell you how many hours it needs before I start.",
 		],
 		[
 			"Can I cancel?",
-			"Yes. No contracts. Cancel any time and the plan ends at the end of the month.",
-		],
-		[
-			"Do I have to book a call?",
-			"No. You can send me your site in the form and I reply by email. A call is optional, if you prefer to talk.",
+			"Yes. There are no contracts. Cancel anytime, and your plan ends at the end of that month.",
 		],
 		[
 			"What do you need to start?",
-			"Your site URL and access to your Webflow or WordPress account. I use a separate login, never your personal one.",
+			"Your site URL and access to your Webflow or WordPress account.",
 		],
 		[
 			"Who pays for hosting and plugins?",
-			"You do, directly. My plans cover my time only.",
+			"You do, directly. My plans cover my time only. If a plugin needs a paid license, I'll ask you before buying it.",
+		],
+		[
+			"What if an update breaks my site?",
+			"Before I update anything, I check that a recent backup exists. If something breaks, I restore it or fix it and tell you what happened. For urgent issues on the Pro plan, I reply the same day.",
+		],
+		[
+			"Do you work with agencies?",
+			"Yes. If you build sites for clients, I can take care of them for you. You keep the client relationship, and I do the maintenance behind the scenes. Send me a message and we can discuss how to work together.",
 		],
 	]
 	return (
