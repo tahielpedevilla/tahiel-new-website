@@ -625,16 +625,12 @@ function FAQ() {
 			"Text and image edits, new sections on existing pages, form fixes and small design tweaks. If a task is bigger, I tell you the hours before I start.",
 		],
 		[
-			"How do I pay?",
-			"Every month by bank transfer. I send you an invoice with the details. Your plan starts when the first payment arrives.",
-		],
-		[
 			"Can I cancel?",
 			"Yes. No contracts. Cancel any time and the plan ends at the end of the month.",
 		],
 		[
 			"Do I have to book a call?",
-			"No. Send me your site in the form and I reply by email. A call is optional, if you prefer to talk.",
+			"No. You can send me your site in the form and I reply by email. A call is optional, if you prefer to talk.",
 		],
 		[
 			"What do you need to start?",
